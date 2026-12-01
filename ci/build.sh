@@ -21,7 +21,7 @@ cd "$(dirname "${BASH_SOURCE[0]}")/.."
 . ci/apt-packages.sh
 
 # renovate: datasource=node-version depName=node
-NODE22_VERSION=22.23.4
+NODE22_VERSION=22.23.5
 
 ensure_packages \
   libnspr4 libnss3 libatk1.0-0 libatk-bridge2.0-0 libatspi2.0-0 libdbus-1-3 libcups2 libxkbcommon0 \
