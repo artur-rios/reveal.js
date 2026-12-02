@@ -33,10 +33,10 @@ fetch_node22() {
   case $(uname -m) in
     x86_64)
       arch=x64
-      sha256=b8492284c76a54baf58d61668dd0e41ee0fc98adabf9503d30f05d08f55b4406 ;;
+      sha256=c54118104acc524633b5abe106bbf44a53126ec8b4e5fa105cb92b5d7de8a1a1 ;;
     aarch64)
       arch=arm64
-      sha256=f7a1e486dbc8b286847815b477d4fb5e9fb963ed4489c3e1588853d685f589f9 ;;
+      sha256=8bd3dc69eee8f3f226315a80d7d1d4faccf217a4c8fae500168ac2e38f3bdba3 ;;
     *)
       echo "ci/build.sh: no pinned Node $NODE22_VERSION build for $(uname -m)" >&2
       return 1 ;;
