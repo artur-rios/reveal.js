@@ -58,6 +58,20 @@
         QUnit.config.testTimeout = 30000;
         QUnit.module('MathJax4 Plugin');
 
+        // The plugin fetches MathJax 4 from its CDN when it initializes, and MathJax typesets once it has loaded. Wait for
+        // that output (polling, up to `timeout` ms) rather than a fixed delay, which a slow fetch outlasts. Both waits
+        // together stay under scripts/test.js's 30 s limit for the whole page.
+        function whenTypeset(container, count, timeout, callback) {
+            var deadline = Date.now() + timeout;
+            (function poll() {
+                if (container.querySelectorAll('.MathJax').length >= count || Date.now() >= deadline) {
+                    callback();
+                } else {
+                    setTimeout(poll, 100);
+                }
+            })();
+        }
+
         QUnit.test('MathJax4 plugin is available', function(assert) {
             assert.ok(typeof RevealMath !== 'undefined', 'RevealMath is defined');
             assert.ok(typeof RevealMath.MathJax4 !== 'undefined', 'MathJax4 plugin is available');
@@ -126,7 +140,7 @@
             });
 
             testReveal.initialize().then(function() {
-                setTimeout(function() {
+                whenTypeset(testContainer, 2, 12000, function() {
                     assert.ok(typeof window.MathJax !== 'undefined', 'MathJax is loaded');
                     
                     var mathElements = testContainer.querySelectorAll('.MathJax');
@@ -138,7 +152,7 @@
                     
                     document.body.removeChild(testContainer);
                     done();
-                }, 3000); // Give MathJax more time to load and process
+                });
             }).catch(function(error) {
                 assert.ok(false, 'MathJax4 test failed: ' + error.message);
                 document.body.removeChild(testContainer);
@@ -175,7 +189,7 @@
             });
 
             testReveal.initialize().then(function() {
-                setTimeout(function() {
+                whenTypeset(testContainer, 2, 12000, function() {
                     var mathElements = testContainer.querySelectorAll('.MathJax');
                     assert.ok(mathElements.length > 0, 'Math with macros is processed');
                     
@@ -185,7 +199,7 @@
                     
                     document.body.removeChild(testContainer);
                     done();
-                }, 3000);
+                });
             }).catch(function(error) {
                 assert.ok(false, 'MathJax4 macros test failed: ' + error.message);
                 document.body.removeChild(testContainer);
