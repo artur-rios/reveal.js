@@ -21,7 +21,7 @@ cd "$(dirname "${BASH_SOURCE[0]}")/.."
 . ci/apt-packages.sh
 
 # renovate: datasource=node-version depName=node
-NODE22_VERSION=22.23.5
+NODE22_VERSION=22.24.0
 
 ensure_packages \
   libnspr4 libnss3 libatk1.0-0 libatk-bridge2.0-0 libatspi2.0-0 libdbus-1-3 libcups2 libxkbcommon0 \
@@ -33,10 +33,10 @@ fetch_node22() {
   case $(uname -m) in
     x86_64)
       arch=x64
-      sha256=c54118104acc524633b5abe106bbf44a53126ec8b4e5fa105cb92b5d7de8a1a1 ;;
+      sha256=041b90ba23e6cdf953295aa9eb437e4eba1e161eb492d52b63c1860ae428a463 ;;
     aarch64)
       arch=arm64
-      sha256=8bd3dc69eee8f3f226315a80d7d1d4faccf217a4c8fae500168ac2e38f3bdba3 ;;
+      sha256=c43161714546e5d65752727747aa2cec49248b03429bc26d406a8c1b097cee85 ;;
     *)
       echo "ci/build.sh: no pinned Node $NODE22_VERSION build for $(uname -m)" >&2
       return 1 ;;
