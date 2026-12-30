@@ -9,11 +9,11 @@
 
 checks:
   codespell:                             # spellcheck.yml / codespell: "Check for spelling errors"
-    image: python:3.13.17-bookworm@sha256:a3799099b64fd333f262768c7a64733f6e4edb7bc569813710a100214bdcf278
+    image: python:3.15.3-bookworm@sha256:24821a1f4b9c4e486aa3f4229dee2c509587aa71e52141ed8bb7aca96f83ab14
     run: ci/codespell.sh
 
   build:                                 # test.yml / build: install, build and test on Node 22 and 24
     # The image is the Node 24 leg; ci/build.sh fetches Node 22 and runs both. Neither major moves on its own
     # (renovate.json).
-    image: node:24.23.0-bookworm@sha256:cc20f01f0ea153efb1ec65804424f45637920784bba93874171d228c386fcb5f
+    image: node:24.24.0-bookworm@sha256:94e2ee3f505eff24c7ce2b866a6df9285f9652c42c9beefd1070ec3effc13e1f
     run: ci/build.sh
